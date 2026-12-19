@@ -71,8 +71,3 @@ pytest -q
 python bench_ci.py
 ```
 
-## Problèmes fréquents
-
-- `Python module tsp_algos was not found` : lancer l'application depuis le dossier du projet.
-- `No module named numpy` : `reticulate::py_install("numpy")`.
-- `module '...' has no attribute` : Session > Restart R, puis Run App.
