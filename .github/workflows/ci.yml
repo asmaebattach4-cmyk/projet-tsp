@@ -1,0 +1,23 @@
+name: CI
+
+on: [push, pull_request]
+
+jobs:
+  tests-et-benchmark:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Installer les dépendances
+        run: pip install -r requirements.txt
+      - name: Tests automatiques
+        run: pytest -q
+      - name: Mini-benchmark
+        run: python bench_ci.py
+      - name: Sauvegarder les résultats
+        uses: actions/upload-artifact@v4
+        with:
+          name: resultats-benchmark
+          path: resultats/bench_ci.csv
